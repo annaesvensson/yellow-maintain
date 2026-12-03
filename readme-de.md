@@ -1,4 +1,4 @@
-# Maintain 1.0.3
+# Maintain 1.0.4
 
 Erweiterungen erstellen und pflegen. Entwickelt von Anna Svensson.
 

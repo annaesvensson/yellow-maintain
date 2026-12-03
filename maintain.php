@@ -2,7 +2,7 @@
 // Maintain extension, https://github.com/annaesvensson/yellow-maintain
 
 class YellowMaintain {
-    const VERSION = "1.0.3";
+    const VERSION = "1.0.4";
     public $yellow;                 // access to API
     public $extensions;             // number of total extensions
     public $experimental;           // number of experimental extensions
@@ -52,7 +52,7 @@ class YellowMaintain {
                 if (is_file($path.$this->yellow->system->get("updateExtensionFile"))) {
                     $responsible = $this->getExtensionResponsibleFromSettings($path);
                 } elseif (is_file("$path/yellow.php")) {
-                    $responsible = "Developed by Datenstrom.";
+                    $responsible = "Developed by various contributors.";
                 } else {
                     $responsible = "No description available.";
                 }
@@ -277,7 +277,7 @@ class YellowMaintain {
             $settingsMaintained[$extension] = new YellowArray();
             foreach ($settingsExtension as $key=>$value) $settingsMaintained[$extension][$key] = $value;
             $settingsMaintained->uksort("strnatcasecmp");
-            $fileDataNew = "# Datenstrom Yellow update settings for maintained extensions\n";
+            $fileDataNew = "# Yellow update settings for maintained extensions\n";
             foreach ($settingsMaintained as $extension=>$block) {
                 $fileDataNew .= "\n";
                 foreach ($block as $key=>$value) {
@@ -315,7 +315,7 @@ class YellowMaintain {
                     foreach ($block as $key=>$value) $settingsInstalled[$extension][$key] = $value;
                 }
             }
-            $fileDataNew = "# Datenstrom Yellow update settings for installed extensions\n";
+            $fileDataNew = "# Yellow update settings for installed extensions\n";
             foreach ($settingsInstalled as $extension=>$block) {
                 $fileDataNew .= "\n";
                 foreach ($block as $key=>$value) {
@@ -675,7 +675,7 @@ class YellowMaintain {
     
     // Return product information from code
     public function getProductInformationFromCode($path) {
-        $product = "Datenstrom Yellow";
+        $product = "Yellow";
         $release = "";
         $fileNameCode = $path.$this->yellow->system->get("coreWorkerDirectory")."/core.php";
         $fileData = $this->yellow->toolbox->readFile($fileNameCode, 4096);
