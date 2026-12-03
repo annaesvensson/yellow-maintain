@@ -1,4 +1,4 @@
-# Maintain 1.0.4
+# Maintain 1.0.5
 
 Make and maintain extensions. Developed by Anna Svensson.
 
@@ -10,33 +10,33 @@ Make and maintain extensions. Developed by Anna Svensson.
 
 ## How to make an extension
 
-[Start with an example feature](https://github.com/annaesvensson/yellow-example) or [example theme](https://github.com/annaesvensson/yellow-stockholm). It's best to have a look at the code of some extensions in your `system/workers` folder and familiarise yourself with it. Then you can dive into any extension and find a well-known structure in which you can quickly find your way around. For sophisticated extensions there's an [API for developers](https://datenstrom.se/yellow/help/api-for-developers). Most extensions consist of code, documentation and other files. The [extension settings](#settings-extension) are stored in file `extension.ini`. These extension settings contain information about all the files that should be installed. Did you make a new extension? Create a new repository on [Codeberg](https://codeberg.org/explore/repos?q=datenstrom-yellow&topic=true&sort=moststars), [GitHub](https://github.com/topics/datenstrom-yellow) or one of the many Git hosting platforms. Upload your files to your repository and add the topic `datenstrom-yellow` to your repository.
+[Start with an example feature](https://github.com/annaesvensson/yellow-example) or [example theme](https://github.com/annaesvensson/yellow-stockholm). It's best to have a look at the code of some extensions in your `system/workers` folder and familiarise yourself with it. Then you can dive into any extension and find a well-known structure in which you can quickly find your way around. For sophisticated extensions there's an [API for developers](https://datenstrom.se/yellow/help/api-for-developers). Most extensions consist of code, documentation and other files. The [extension settings](#settings-extension) are stored in file `extension.ini`. These extension settings contain information about all the files that should be installed. Did you make a new extension? Create a new repository on [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) or one of the many Git hosting platforms. Upload your files to your repository and add the topic `yellow-cms` to your repository.
 
 ## How to improve an extension
 
-You can improve extensions and show it to other people. This is a great way to get feedback and to experiment with features. Most extensions start as experimental with `Status: experimental`. Over time you get a better understanding of what people need and can improve extensions. Imagine what the user wants to do and what would make their life easier. Ask yourself, do I need this, do I want this, can I make this better? Remember to focus on people. Not on technical details and lots of features. For experienced developers and designers there's a [style guide](https://github.com/annaesvensson/yellow-help/blob/main/yellow-style-guide.md). Did you improve the extension by another developer? You have three options. The first option is to fork the relevant repository and send a pull request to the developer. It may or may not be accepted. The second option is to [write product feedback](https://datenstrom.se/support/). The third option is to [make an new extension](#how-to-make-an-extension).
+You can improve extensions and show it to other people. This is a great way to get feedback and to experiment with features. Most extensions start as experimental with `Status: experimental`. Over time you get a better understanding of what people need and can improve extensions. Imagine what the user wants to do and what would make their life easier. Ask yourself, do I need this, do I want this, can I make this better? Remember to focus on people. Not on technical details and lots of features. For experienced developers and designers there's a [style guide](https://github.com/annaesvensson/yellow-help/blob/main/yellow-style-guide.md). Did you improve the extension by another developer? You have three options. The first option is to fork the relevant repository and send a pull request to the developer. It may or may not be accepted. The second option is to write detailed product feedback to the developer. The third option is to [make an new extension](#how-to-make-an-extension).
 
 ## How to maintain an extension
 
-This step is only necessary for [extensions on the official website](https://datenstrom.se/yellow/extensions/) with `Status: maintained`. Maintaining informs the [update mechanism](https://github.com/annaesvensson/yellow-update) that a new version of an extension is available. Maintaining also updates extension settings and readme files with the new version number. Keep in mind that only extensions available on the official website will be included in the update mechanism.
+This step is only necessary for extensions with `Status: maintained`. Maintaining informs the [update mechanism](https://github.com/annaesvensson/yellow-update) that a new version of an extension is available. Maintaining also updates extension settings and readme files with the new version number. But most importantly, maintaining ensures that everything works as expected and that code and documentation are up to date. Keep in mind that experimental extensions will not be included in the update mechanism.
 
-You can maintain extensions at the [command line](https://github.com/annaesvensson/yellow-core). Make sure that you have completed the [review checklist](https://github.com/annaesvensson/yellow-help/blob/main/yellow-review-checklist.md) before you begin. Are you ready to maintain your extensions? Open a terminal window. Go to your installation folder, where the file `yellow.php` is. Type `php yellow.php maintain all`. You can optionally add the name of a folder. This will update the necessary files in the relevant folders. Upload your changes and send a pull request to the repository `datenstrom/yellow`.
+You can maintain extensions at the [command line](https://github.com/annaesvensson/yellow-core). Make sure that you have completed the [review checklist](https://github.com/annaesvensson/yellow-help/blob/main/yellow-review-checklist.md) before you begin. Are you ready to maintain your extensions? Open a terminal window. Go to your installation folder, where the file `yellow.php` is. Type `php yellow.php maintain all`. You can optionally add the name of a folder. This will update the necessary files in the relevant folders. Upload your changes and send a pull request to the repository `annaesvensson/yellow`.
 
 ## Examples
 
 Extension settings for an experimental extension:
 
 ~~~
-# Datenstrom Yellow extension settings
+# Yellow extension settings
 
 Extension: Example
 Version: 1.0.2
-Description: Example feature for Datenstrom Yellow.
+Description: Example feature for Yellow.
 Developer: Anna Svensson
 Contributor: Giovanni Salmeri, Mark Seuffert, Steffen Schultz
 Tag: example, feature
-DownloadUrl: https://github.com/datenstrom/yellow-example/archive/refs/heads/main.zip
-DocumentationUrl: https://github.com/datenstrom/yellow-example
+DownloadUrl: https://github.com/annaesvensson/yellow-example/archive/refs/heads/main.zip
+DocumentationUrl: https://github.com/annaesvensson/yellow-example
 Published: 2026-09-25 19:26:46
 Status: experimental
 system/workers/example.php: example.php, create, update
@@ -45,7 +45,7 @@ system/workers/example.php: example.php, create, update
 Extension settings for a feature with multiple files:
 
 ~~~
-# Datenstrom Yellow extension settings
+# Yellow extension settings
 
 Extension: Search
 Version: 1.0.1
@@ -65,7 +65,7 @@ content/search/page.md: page.md, create, optional
 Extension settings for a theme with multiple files:
 
 ~~~
-# Datenstrom Yellow extension settings
+# Yellow extension settings
 
 Extension: Stockholm
 Version: 1.0.2
@@ -104,7 +104,6 @@ Maintaining extensions at the command line:
 The following settings can be configured in file `system/extensions/yellow-system.ini`:
 
 `MaintainCodeDirectory` = directory with code of extensions  
-`MaintainWebsiteDirectory` = directory with files of the official website  
 
 <a id="settings-extension"></a>The following settings can be configured in file `extension.ini`:
 
@@ -124,7 +123,7 @@ The following settings can be configured in file `system/extensions/yellow-syste
 <a id="settings-status"></a>The following extension status values are supported:
 
 `experimental` = extension is experimental, use at your own risk  
-`maintained` = extension is maintained and [shown on the official website](https://datenstrom.se/yellow/extensions/)  
+`maintained` = extension is maintained  
 `unmaintained` = extension is no longer maintained  
 `unassembled` = extension is assembled by toolchain  
 
@@ -138,5 +137,3 @@ The following settings can be configured in file `system/extensions/yellow-syste
 `careful` = only if not modified  
 `compress` = make ZIP file from specified directory  
 `multi-language` = use content file from corresponding directory  
-
-Do you have questions? [Get help](https://datenstrom.se/yellow/help/).

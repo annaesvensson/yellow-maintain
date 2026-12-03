@@ -2,7 +2,7 @@
 // Maintain extension, https://github.com/annaesvensson/yellow-maintain
 
 class YellowMaintain {
-    const VERSION = "1.0.4";
+    const VERSION = "1.0.5";
     public $yellow;                 // access to API
     public $extensions;             // number of total extensions
     public $experimental;           // number of experimental extensions
@@ -14,7 +14,6 @@ class YellowMaintain {
     public function onLoad($yellow) {
         $this->yellow = $yellow;
         $this->yellow->system->setDefault("maintainCodeDirectory", "/My/Documents/Git-Hosting-Platform/");
-        $this->yellow->system->setDefault("maintainWebsiteDirectory", "/My/Documents/Website/");
     }
 
     // Handle command
@@ -123,8 +122,6 @@ class YellowMaintain {
             $statusCode = max($statusCode, $this->updateStandardFiles($path, $pathBase));
             $statusCode = max($statusCode, $this->updateStandardTranslations($path, $pathBase));
             $statusCode = max($statusCode, $this->updateStandardDocumentation($path));
-            $statusCode = max($statusCode, $this->updateOfficialDocumentation($path));
-            $statusCode = max($statusCode, $this->updateOfficialDownloads($path));
             if ($analyse && !$all) $this->extensions += $this->getStandardExtensionsCount($path);
             if ($statusCode==200 && $analyse && $all) $this->analyseExtensionSettings($path);
             if ($statusCode!=200) ++$this->errors;
@@ -429,70 +426,6 @@ class YellowMaintain {
         return $statusCode;
     }
     
-    // Update official website, make sure documentation is up-to-date
-    public function updateOfficialDocumentation($path) {
-        $statusCode = 200;
-        $pathWebsiteContent = $this->yellow->system->get("maintainWebsiteDirectory").
-            $this->yellow->system->get("coreContentDirectory");
-        if (is_dir($pathWebsiteContent)) {
-            $fileNameMaintained = $path.$this->yellow->system->get("coreExtensionDirectory").
-                $this->yellow->system->get("updateMaintainedFile");
-            $fileDataMaintained = $this->yellow->toolbox->readFile($fileNameMaintained);
-            $settingsMaintained = $this->yellow->toolbox->getTextSettings($fileDataMaintained, "extension");
-            foreach ($this->yellow->toolbox->getDirectoryEntries($pathWebsiteContent, "/.*/", true, true, false) as $entry) {
-                $fileName = $pathWebsiteContent.$entry."/2-yellow/2-extensions/page.md";
-                $fileData = $fileDataNew = $this->yellow->toolbox->readFile($fileName);
-                $language = $this->yellow->lookup->normaliseToken($entry);
-                if (!is_file($fileName)) continue;
-                if ($this->yellow->language->isExisting($language)) {
-                    foreach ($settingsMaintained as $key=>$value) {
-                        $description = $this->getExtensionDescription($key, $value, $language);
-                        $url = $this->getExtensionDocumentationUrl($key, $value, $language);
-                        $status = $value->get("status");
-                        $tag = $value->get("tag");
-                        if ($status=="maintained") {
-                            $fileDataNew = $this->setDocumentationListEntry($fileDataNew, $key, $description, $url, $tag);
-                        }
-                    }
-                    if ($fileData!=$fileDataNew && !$this->yellow->toolbox->writeFile($fileName, $fileDataNew)) {
-                        $statusCode = 500;
-                        echo "ERROR maintaining files: Can't write file '$fileName'!\n";
-                    }
-                } else {
-                    $statusCode = 500;
-                    echo "ERROR maintaining files: Can't find language '$language'!\n";
-                }
-                if ($this->yellow->system->get("coreDebugMode")>=2) {
-                    echo "YellowMaintain::updateOfficialDocumentation file:$fileName<br />\n";
-                }
-            }
-        }
-        return $statusCode;
-    }
-    
-    // Update official website, make sure downloads are up-to-date
-    public function updateOfficialDownloads($path) {
-        $statusCode = 200;
-        $pathWebsiteMedia = $this->yellow->system->get("maintainWebsiteDirectory").
-            $this->yellow->system->get("coreMediaDirectory");
-        if (is_dir($pathWebsiteMedia)) {
-            $fileNameSource = $path.$this->yellow->system->get("coreExtensionDirectory").
-                $this->yellow->system->get("updateMaintainedFile");
-            $fileNameDestination = $pathWebsiteMedia."downloads/".$this->yellow->system->get("updateMaintainedFile");
-            $modified = $this->yellow->toolbox->getFileModified($fileNameSource);
-            if (is_file($fileNameDestination)) $this->yellow->toolbox->deleteFile($fileNameDestination);
-            if (!$this->yellow->toolbox->copyFile($fileNameSource, $fileNameDestination, true) ||
-                !$this->yellow->toolbox->modifyFile($fileNameDestination, $modified)) {
-                $statusCode = 500;
-                echo "ERROR maintaining files: Can't write file '$fileNameDestination'!\n";
-            }
-            if ($this->yellow->system->get("coreDebugMode")>=2) {
-                echo "YellowMaintain::updateOfficialDownloads file:$fileNameDestination<br />\n";
-            }
-        }
-        return $statusCode;
-    }
-    
     // Set documentation heading in Markdown data
     public function setDocumentationHeading($rawData, $text) {
         if (preg_match("/^(\xEF\xBB\xBF)?(<.*>[\r\n]+)?(\#[\w ]+[0-9\.]{3,}[\r\n]+)(.*)$/s", $rawData, $parts)) {
@@ -502,48 +435,6 @@ class YellowMaintain {
             $parts[3] = "# ".$text."\n\n";
             $parts[4] = "";
             $rawDataNew = $parts[1].$parts[2].$parts[3].$parts[4].$parts[5];
-        } else {
-            $rawDataNew = $rawData;
-        }
-        return $rawDataNew;
-    }
-    
-    // Set documenation list entry in Markdown data
-    public function setDocumentationListEntry($rawData, $extension, $description, $url, $tag) {
-        if (!is_string_empty($extension) && !is_string_empty($description) && !is_string_empty($url) && !is_string_empty($tag)) {
-            if (preg_match("/feature/i", $tag)) {
-                $section = 1;
-            } elseif (preg_match("/language/i", $tag)) {
-                $section = 2;
-            } elseif (preg_match("/theme/i", $tag)) {
-                $section = 3;
-            } else {
-                $section = 4;
-            }
-            $scan = false;
-            $rawDataStart = $rawDataMiddle = $rawDataEnd = "";
-            foreach ($this->yellow->toolbox->getTextLines($rawData) as $line) {
-                if (preg_match("/^\#\#/", $line)) --$section;
-                if ($section==0) $scan = preg_match("/^\*\s*\[(\S+)\]/", $line);
-                if (!$scan && is_string_empty($rawDataMiddle)) {
-                    $rawDataStart .= $line;
-                } elseif ($scan) {
-                    $rawDataMiddle .= $line;
-                } else {
-                    $rawDataEnd .= $line;
-                }
-            }
-            if (!is_string_empty($rawDataMiddle)) {
-                $data = array();
-                foreach ($this->yellow->toolbox->getTextLines($rawDataMiddle) as $line) {
-                    if (preg_match("/^\*\s*\[(\S+)\]/", $line, $matches)) $data[strtoloweru($matches[1])] = $line;
-                }
-                $data[strtoloweru($extension)] = "* [".ucfirst($extension)."]($url) - $description\n";
-                uksort($data, "strnatcasecmp");
-                $rawDataMiddle = "";
-                foreach ($data as $line) $rawDataMiddle .= $line;
-            }
-            $rawDataNew = $rawDataStart.$rawDataMiddle.$rawDataEnd;
         } else {
             $rawDataNew = $rawData;
         }
@@ -744,44 +635,6 @@ class YellowMaintain {
         if (!is_string_empty($designer)) $responsible = "Designed by $designer.";
         if (is_string_empty($responsible)) $responsible = "Developer is not known.";
         return $responsible;
-    }
-    
-    
-    // Return extension description including responsible developer/designer
-    public function getExtensionDescription($key, $value, $language) {
-        $description = $responsible = "";
-        if ($value->isExisting("description")) {
-            $description = $value->get("description");
-        }
-        if ($this->yellow->language->isText($key."Description", $language)) {
-            $description = $this->yellow->language->getText($key."Description", $language);
-        }
-        if ($value->isExisting("developer")) {
-            $responsible = $this->yellow->language->getText("updateExtensionDeveloper", $language);;
-            $responsible = preg_replace("/@x/i", $value->get("developer"), $responsible);
-        }
-        if ($value->isExisting("designer")) {
-            $responsible = $this->yellow->language->getText("updateExtensionDesigner", $language);;
-            $responsible = preg_replace("/@x/i", $value->get("designer"), $responsible);
-        }
-        if (is_string_empty($description)) {
-            $description = $this->yellow->language->getText("updateExtensionDefaultDescription", $language);
-        }
-        if (is_string_empty($responsible)) {
-            $responsible = $this->yellow->language->getText("UpdateExtensionDefaultResponsible", $language);
-        }
-        return "$description $responsible";
-    }
-    
-    // Return documentation URL
-    public function getExtensionDocumentationUrl($key, $value, $language) {
-        $url = $value->get("documentationUrl");
-        $languages = preg_split("/\s*,\s*/", $value->get("documentationLanguage"));
-        if ($language!="en" && in_array($language, $languages)) {
-            $url .= preg_match("#/tree/main/#", $url) ? "/" : "/tree/main/";
-            $url .= "readme-$language.md";
-        }
-        return $url;
     }
     
     // Return extension languages available
