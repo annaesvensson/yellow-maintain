@@ -35,12 +35,13 @@ You can help us with open tasks:
 - [x] Updated system settings, renamed ContactEmailRestriction to ContactFormRestriction. Better naming.
 - [x] Updated system settings, renamed ContactLinkRestriction to ContactLinkProtection. Much better naming.
 - [ ] Updated traffic extension, added bot traffic analytics. For a world full of bots/crawlers/scrapers.
+- [x] Removed help extension, moved documentation to individual extensions. Strange new worlds ahead. 
 - [x] Removed previousnext extension, moved HTML to layout file. More customisation in layouts.
 - [ ] Tested performance with thousands of content files. For people who make large websites.
 
 ## How to improve code
 
-You can find core functionality of websites in the [core](https://github.com/annaesvensson/yellow-core) and everything else in extensions. Imagine what the user wants to do and what would make their life easier. Ask yourself, do I need this, do I want this, can I make this better? Remember to focus on people. Not on technical details and lots of features. For experienced developers and designers there's a [style guide](https://github.com/annaesvensson/yellow-help/blob/main/yellow-style-guide.md). Did you improve code? You have three options. The first option is to fork the relevant repository and send a pull request to the developer. It may or may not be accepted. The second option is to write detailed product feedback to the developer. The third option is to [make a new extension](https://github.com/annaesvensson/yellow-maintain).
+You can find core functionality of websites in the [core](https://github.com/annaesvensson/yellow-core) and everything else in extensions. Imagine what the user wants to do and what would make their life easier. Ask yourself, do I need this, do I want this, can I make this better? Remember to focus on people. Not on technical details and lots of features. For experienced developers and designers there's a [style guide](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-style-guide.md). Did you improve code? You have three options. The first option is to fork the relevant repository and send a pull request to the developer. It may or may not be accepted. The second option is to write detailed product feedback to the developer. The third option is to [make a new extension](https://github.com/annaesvensson/yellow-maintain).
 
 ## How to improve documentation
 
