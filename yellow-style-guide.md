@@ -63,8 +63,8 @@ You should use the following guidelines for your own documentation:
 
 You should use the following terms when writing about Yellow:
 
-* `Yellow` is the full product name of this software, sometimes called Yellow CMS.
 * An `extension` gives you additional features, languages and themes - not "plugin".
+* The `language settings` can be changed as you like - not "text strings".
 * A `layout` is a HTML file, it can render a complete or a partial page - not "template".
 * A `navigation` is automatically generated from content folders - not "menu bar".
 * The `page settings` can be configured at the top of each page - not "front matter".
@@ -74,5 +74,5 @@ You should use the following terms when writing about Yellow:
 * A `theme` is a CSS file, it may come with additional images, fonts, JavaScript and so on.
 * A `web editor` allows you to edit a website in a `web browser` - not "admin panel".
 * A `web server` is a computer software/hardware required to run a website.
+* `Yellow` is the product name of this software, sometimes called Yellow CMS.
 
-In summary, there are many styles, the point of a style guide is that we are consistent.
