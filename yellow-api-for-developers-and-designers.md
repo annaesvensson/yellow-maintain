@@ -989,7 +989,7 @@ A website consists of the core and other extensions. At the beginning, all exten
   onParsePageOutput           │                      │                  │
       │                       │                      │                  │
       ▼                       │                      │                  ▼
-  onShutdown ◀────────────────┴──────────────────────┘              onShutdown
+  onShutdown ─────────────────┴──────────────────────┘              onShutdown
 ```
 
 The following types of events are available:
