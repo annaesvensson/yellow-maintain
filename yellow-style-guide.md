@@ -64,7 +64,7 @@ You should use the following guidelines for your own documentation:
 You should use the following terms when writing about Yellow:
 
 * An `extension` gives you additional features, languages and themes - not "plugin".
-* The `language settings` can be changed as you like - not "text strings".
+* The `language settings` are stored in a configuration file - not "text strings".
 * A `layout` is a HTML file, it can render a complete or a partial page - not "template".
 * A `navigation` is automatically generated from content folders - not "menu bar".
 * The `page settings` can be configured at the top of each page - not "front matter".
