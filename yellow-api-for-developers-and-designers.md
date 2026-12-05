@@ -2,6 +2,12 @@
 
 We <3 people who code.
 
+[1. Folder structure](#folder-structure)  
+[2. Objects](#objects)  
+[3. Events](#events)  
+[4. Tools](#tools)  
+[5. Debugging](#debugging)  
+
 ## Folder structure
 
 You can edit your website in a text editor. The `content` folder contains the content files of the website. You can edit your website here. The `media` folder contains the media files of the website. You can store your images and files here. The `system` folder contains the system files of the website. You can find configuration files here.
