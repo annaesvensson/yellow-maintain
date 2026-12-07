@@ -10,7 +10,7 @@ Göra och underhålla tillägg. Utvecklad av Anna Svensson.
 
 ## Hur man gör ett tillägg
 
-[Börja med en exempel-funktion](https://github.com/annaesvensson/yellow-example) eller [ett exempel-tema](https://github.com/annaesvensson/yellow-stockholm). Det är bäst att titta på koden för några tillägg i `system/workers` mappen och bekanta dig med den. Sen kan du dyka in i vilket tillägg som helst och hitta en välbekant struktur som du snabbt kan hitta runt i. För sofistikerade tillägg finns det ett [API för utvecklare och formgivare](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). De flesta tillägg består av kod, dokumentation och andra filer. [Tilläggsinställningar](#inställningar-extension) lagras i filen `extension.ini`. Dessa tilläggsinställningar innehåller information om alla filer som ska installeras. Gjorde du ett nytt tillägg? Skapa ett nytt repository på [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) eller någon av de många Git-hostingplattformarna. Ladda upp dina filer till ditt repository och lägg till temat `yellow-cms` i ditt repository.
+[Börja med en exempel-funktion](https://github.com/annaesvensson/yellow-example), [ett exempel-språk](https://github.com/annaesvensson/yellow-stockholm) eller [ett exempel-tema](https://github.com/annaesvensson/yellow-stockholm). Det är bäst att titta på koden för några tillägg i `system/workers` mappen och bekanta dig med den. Sen kan du dyka in i vilket tillägg som helst och hitta en välbekant struktur som du snabbt kan hitta runt i. För sofistikerade tillägg finns det ett [API för utvecklare och formgivare](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). De flesta tillägg består av kod, dokumentation och andra filer. [Tilläggsinställningar](#inställningar-extension) lagras i filen `extension.ini`. Dessa tilläggsinställningar innehåller information om alla filer som ska installeras. Gjorde du ett nytt tillägg? Skapa ett nytt repository på [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) eller någon av de många Git-hostingplattformarna. Ladda upp dina filer till ditt repository och lägg till temat `yellow-cms` i ditt repository.
 
 ## Hur man förbättrar ett tillägg
 
@@ -47,19 +47,17 @@ Tilläggsinställningar för en funktion med flera filer:
 ~~~
 # Yellow extension settings
 
-Extension: Search
-Version: 1.0.1
-Description: Full-text search.
+Extension: English
+Version: 1.0.5
+Description: English language.
 Developer: Anna Svensson
-Tag: feature
-DownloadUrl: https://github.com/annaesvensson/yellow-search/archive/refs/heads/main.zip
-DocumentationUrl: https://github.com/annaesvensson/yellow-search
-DocumentationLanguage: en, de, sv
-Published: 2026-09-25 19:06:44
-Status: maintained
-system/workers/search.php: search.php, create, update
-system/layouts/search.html: search.html, create, update, careful
-content/search/page.md: page.md, create, optional
+Contributor: Mark Seuffert
+Tag: language
+DownloadUrl: https://github.com/annaesvensson/yellow-english/archive/refs/heads/main.zip
+DocumentationUrl: https://github.com/annaesvensson/yellow-english
+Published: 2026-10-16 21:42:46
+Status: experimental
+system/workers/english.php: english.php, create, update
 ~~~
 
 Tilläggsinställningar för ett tema med flera filer:
@@ -96,7 +94,7 @@ Underhålla alla mappar på kommandoraden:
 Underhålla tillägg på kommandoraden:
 
 `php yellow.php maintain yellow-example`  
-`php yellow.php maintain yellow-search`  
+`php yellow.php maintain yellow-english`  
 `php yellow.php maintain yellow-stockholm`  
 
 ## Inställningar

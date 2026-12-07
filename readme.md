@@ -10,7 +10,7 @@ Make and maintain extensions. Developed by Anna Svensson.
 
 ## How to make an extension
 
-[Start with an example feature](https://github.com/annaesvensson/yellow-example) or [example theme](https://github.com/annaesvensson/yellow-stockholm). It's best to have a look at the code of some extensions in your `system/workers` folder and familiarise yourself with it. Then you can dive into any extension and find a well-known structure in which you can quickly find your way around. For sophisticated extensions there's an [API for developers and designers](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). Most extensions consist of code, documentation and other files. The [extension settings](#settings-extension) are stored in file `extension.ini`. These extension settings contain information about all the files that should be installed. Did you make a new extension? Create a new repository on [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) or one of the many Git hosting platforms. Upload your files to your repository and add the topic `yellow-cms` to your repository.
+[Start with an example feature](https://github.com/annaesvensson/yellow-example), [example language](https://github.com/annaesvensson/yellow-english) or [example theme](https://github.com/annaesvensson/yellow-stockholm). It's best to have a look at the code of some extensions in your `system/workers` folder and familiarise yourself with it. Then you can dive into any extension and find a well-known structure in which you can quickly find your way around. For sophisticated extensions there's an [API for developers and designers](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). Most extensions consist of code, documentation and other files. The [extension settings](#settings-extension) are stored in file `extension.ini`. These extension settings contain information about all the files that should be installed. Did you make a new extension? Create a new repository on [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) or one of the many Git hosting platforms. Upload your files to your repository and add the topic `yellow-cms` to your repository.
 
 ## How to improve an extension
 
@@ -24,7 +24,7 @@ You can maintain extensions at the [command line](https://github.com/annaesvenss
 
 ## Examples
 
-Extension settings for an experimental extension:
+Extension settings for a feature:
 
 ~~~
 # Yellow extension settings
@@ -42,27 +42,25 @@ Status: experimental
 system/workers/example.php: example.php, create, update
 ~~~
 
-Extension settings for a feature with multiple files:
+Extension settings for a language:
 
 ~~~
 # Yellow extension settings
 
-Extension: Search
-Version: 1.0.1
-Description: Full-text search.
+Extension: English
+Version: 1.0.5
+Description: English language.
 Developer: Anna Svensson
-Tag: feature
-DownloadUrl: https://github.com/annaesvensson/yellow-search/archive/refs/heads/main.zip
-DocumentationUrl: https://github.com/annaesvensson/yellow-search
-DocumentationLanguage: en, de, sv
-Published: 2026-09-25 19:06:44
-Status: maintained
-system/workers/search.php: search.php, create, update
-system/layouts/search.html: search.html, create, update, careful
-content/search/page.md: page.md, create, optional
+Contributor: Mark Seuffert
+Tag: language
+DownloadUrl: https://github.com/annaesvensson/yellow-english/archive/refs/heads/main.zip
+DocumentationUrl: https://github.com/annaesvensson/yellow-english
+Published: 2026-10-16 21:42:46
+Status: experimental
+system/workers/english.php: english.php, create, update
 ~~~
 
-Extension settings for a theme with multiple files:
+Extension settings for a theme:
 
 ~~~
 # Yellow extension settings
@@ -96,7 +94,7 @@ Maintaining all folders at the command line:
 Maintaining extensions at the command line:
 
 `php yellow.php maintain yellow-example`  
-`php yellow.php maintain yellow-search`  
+`php yellow.php maintain yellow-english`  
 `php yellow.php maintain yellow-stockholm`  
 
 ## Settings

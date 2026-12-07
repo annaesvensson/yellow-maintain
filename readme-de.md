@@ -10,7 +10,7 @@ Erweiterungen erstellen und pflegen. Entwickelt von Anna Svensson.
 
 ## Wie man eine Erweiterung erstellt
 
-[Beginne mit einer Beispiel-Funktion](https://github.com/annaesvensson/yellow-example) oder [einem Beispiel-Theme](https://github.com/annaesvensson/yellow-stockholm). Am besten schaust du dir den Code von einigen Erweiterungen im `system/workers`-Verzeichnis an und machst dich damit vertraut. Dann kannst du in jede Erweiterung eintauchen und findest eine vertraute Struktur vor, in der du dich schnell zurecht findet. Für anspruchsvolle Erweiterungen gibt es eine [API für Entwickler und Designer](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). Die meisten Erweiterungen bestehen aus Code, Dokumentation und weiteren Dateien. Die [Erweiterungseinstellungen](#einstellungen-extension) sind in der Datei `extension.ini` gespeichert. Diese Erweiterungseinstellungen enthalten Informationen über alle Dateien die installiert werden sollen. Hast du eine neue Erweiterung erstellt? Erstelle ein neues Repository auf [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) oder einer der vielen Git-Hosting-Platformen. Lade deine Dateien in dein Repository hoch und füge das Thema `yellow-cms` zu deinem Repository hinzu.
+[Beginne mit einer Beispiel-Funktion](https://github.com/annaesvensson/yellow-example), [einer Beispiel-Sprache](https://github.com/annaesvensson/yellow-english) oder [einem Beispiel-Theme](https://github.com/annaesvensson/yellow-stockholm). Am besten schaust du dir den Code von einigen Erweiterungen im `system/workers`-Verzeichnis an und machst dich damit vertraut. Dann kannst du in jede Erweiterung eintauchen und findest eine vertraute Struktur vor, in der du dich schnell zurecht findet. Für anspruchsvolle Erweiterungen gibt es eine [API für Entwickler und Designer](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-api-for-developers-and-designers.md). Die meisten Erweiterungen bestehen aus Code, Dokumentation und weiteren Dateien. Die [Erweiterungseinstellungen](#einstellungen-extension) sind in der Datei `extension.ini` gespeichert. Diese Erweiterungseinstellungen enthalten Informationen über alle Dateien die installiert werden sollen. Hast du eine neue Erweiterung erstellt? Erstelle ein neues Repository auf [Codeberg](https://codeberg.org/explore/repos?q=yellow-cms&topic=true&sort=moststars), [GitHub](https://github.com/topics/yellow-cms) oder einer der vielen Git-Hosting-Platformen. Lade deine Dateien in dein Repository hoch und füge das Thema `yellow-cms` zu deinem Repository hinzu.
 
 ## Wie man eine Erweiterung verbessert
 
@@ -24,7 +24,7 @@ Du kannst Erweiterungen in der [Befehlszeile](https://github.com/annaesvensson/y
 
 ## Beispiele
 
-Erweiterungseinstellungen für eine experimentelle Erweiterung:
+Erweiterungseinstellungen für eine Funktion:
 
 ~~~
 # Yellow extension settings
@@ -42,27 +42,25 @@ Status: experimental
 system/workers/example.php: example.php, create, update
 ~~~
 
-Erweiterungseinstellungen für eine Funktion mit mehreren Dateien:
+Erweiterungseinstellungen für eine Sprache:
 
 ~~~
 # Yellow extension settings
 
-Extension: Search
-Version: 1.0.1
-Description: Full-text search.
+Extension: English
+Version: 1.0.5
+Description: English language.
 Developer: Anna Svensson
-Tag: feature
-DownloadUrl: https://github.com/annaesvensson/yellow-search/archive/refs/heads/main.zip
-DocumentationUrl: https://github.com/annaesvensson/yellow-search
-DocumentationLanguage: en, de, sv
-Published: 2026-09-25 19:06:44
-Status: maintained
-system/workers/search.php: search.php, create, update
-system/layouts/search.html: search.html, create, update, careful
-content/search/page.md: page.md, create, optional
+Contributor: Mark Seuffert
+Tag: language
+DownloadUrl: https://github.com/annaesvensson/yellow-english/archive/refs/heads/main.zip
+DocumentationUrl: https://github.com/annaesvensson/yellow-english
+Published: 2026-10-16 21:42:46
+Status: experimental
+system/workers/english.php: english.php, create, update
 ~~~
 
-Erweiterungseinstellungen für ein Theme mit mehreren Dateien:
+Erweiterungseinstellungen für ein Theme:
 
 ~~~
 # Yellow extension settings
@@ -96,7 +94,7 @@ Alle Verzeichnisse in der Befehlszeile pflegen:
 Erweiterungen in der Befehlszeile pflegen:
 
 `php yellow.php maintain yellow-example`  
-`php yellow.php maintain yellow-search`  
+`php yellow.php maintain yellow-english`  
 `php yellow.php maintain yellow-stockholm`  
 
 ## Einstellungen
