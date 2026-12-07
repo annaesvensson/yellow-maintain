@@ -1,6 +1,6 @@
 # Maintain 1.0.5
 
-Göra och underhålla tillägg. Utvecklad av Anna Svensson.
+Göra och underhålla tillägg. Tilllägg för Yellow. Utvecklad av Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Skärmdump" /></p>
 

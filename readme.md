@@ -1,6 +1,6 @@
 # Maintain 1.0.5
 
-Make and maintain extensions. Developed by Anna Svensson.
+Make and maintain extensions. Extension for Yellow. Developed by Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Screenshot" /></p>
 
@@ -31,7 +31,7 @@ Extension settings for a feature:
 
 Extension: Example
 Version: 1.0.2
-Description: Example feature for Yellow.
+Description: Example feature. Extension for Yellow.
 Developer: Anna Svensson
 Contributor: Giovanni Salmeri, Mark Seuffert, Steffen Schultz
 Tag: example, feature
@@ -49,7 +49,7 @@ Extension settings for a language:
 
 Extension: English
 Version: 1.0.5
-Description: English language.
+Description: English language. Extension for Yellow.
 Developer: Anna Svensson
 Contributor: Mark Seuffert
 Tag: language
@@ -67,7 +67,7 @@ Extension settings for a theme:
 
 Extension: Stockholm
 Version: 1.0.2
-Description: Stockholm is a clean theme.
+Description: Stockholm is a clean theme. Extension for Yellow.
 Designer: Anna Svensson
 Tag: example, theme
 DownloadUrl: https://github.com/annaesvensson/yellow-stockholm/archive/refs/heads/main.zip
