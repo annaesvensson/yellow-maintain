@@ -15,7 +15,6 @@ You can edit your website in a text editor. The `content` folder contains the co
 ``` box-drawing {aria-hidden=true}
 ├── content               = content files
 │   ├── 1-home            = home page
-│   ├── 9-about           = information page
 │   └── shared            = shared pages
 ├── media                 = media files
 │   ├── downloads         = files for download
