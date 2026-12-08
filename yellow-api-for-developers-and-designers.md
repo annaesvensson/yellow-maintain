@@ -2,13 +2,13 @@
 
 We <3 people who code.
 
-[1. Folder structure](#folder-structure)  
+[1. Folders](#folders)  
 [2. Objects](#objects)  
 [3. Events](#events)  
 [4. Tools](#tools)  
 [5. Debugging](#debugging)  
 
-## Folder structure
+## Folders
 
 You can edit your website in a text editor. The `content` folder contains the content files of the website. You can edit your website here. The `media` folder contains the media files of the website. You can store your images and files here. The `system` folder contains the system files of the website. You can find configuration files here.
 
@@ -30,33 +30,21 @@ You can edit your website in a text editor. The `content` folder contains the co
 
 The following folders are available:
 
-`content` = [content files of the website](how-to-change-the-content)  
-`media` = [media files of the website](how-to-change-the-media)  
-`system` = [system files of the website](how-to-change-the-system)  
+`content` = content files of the website  
+`media` = media files of the website  
+`system` = system files of the website  
 
 The following files are important for the functionality of the website:
 
-`system/extensions/yellow-system.ini` = [file with system settings](how-to-change-the-system#system-settings)  
-`system/extensions/yellow-language.ini` = [file with language settings](how-to-change-the-system#language-settings)  
-`system/extensions/yellow-user.ini` = [file with user settings](how-to-change-the-system#user-settings)  
-`system/extensions/yellow-website.log` = [log file of the website](#log-file)  
+`system/extensions/yellow-system.ini` = file with system settings  
+`system/extensions/yellow-language.ini` = file with language settings  
+`system/extensions/yellow-user.ini` = file with user settings  
+`system/extensions/yellow-website.log` = log file of the website  
 
 The following files are part of the update mechanism:
 
 `system/extensions/yellow-update-installed.ini` = file with update settings for installed extensions  
 `system/extensions/yellow-update-maintained.ini` = file with update settings for maintained extensions  
-
-<a id="log-file"></a>The log file shows an overview of what is happening on the website. Here's an example:
-
-```
-2026-09-28 14:13:07 info Install Yellow 1.0, PHP 8.4.26, Apache 2.4.68, Linux
-2026-09-28 14:13:07 info Install extension 'Core 1.0.1'
-2026-09-28 14:13:07 info Install extension 'Edit 1.0.2'
-2026-09-28 14:13:07 info Install extension 'Markdown 1.0.2'
-2026-09-28 14:13:07 info Install extension 'English 1.0.2'
-2026-09-28 14:13:07 info Install extension 'German 1.0.2'
-2026-09-28 14:13:07 info Install extension 'Swedish 1.0.2'
-```
 
 ## Objects
 
@@ -133,7 +121,7 @@ $yellow->request();
 
 ### Yellow content
 
-The class `YellowContent` gives access to [content files](how-to-change-the-content). The following methods are available:
+The class `YellowContent` gives access to content files. The following methods are available:
 
 `clean` `find` `index` `multi` `path` `top`
 
@@ -182,7 +170,7 @@ Layout file for showing content files:
 
 ### Yellow media
 
-The class `YellowMedia` gives access to [media files](how-to-change-the-media). The following methods are available:
+The class `YellowMedia` gives access to media files. The following methods are available:
 
 `clean` `index` `find`
 
@@ -222,7 +210,7 @@ Layout file for showing media files:
 
 ### Yellow system
 
-The class `YellowSystem` gives access to [system settings](how-to-change-the-system#system-settings). The following methods are available:
+The class `YellowSystem` gives access to system settings. The following methods are available:
 
 `get` `getDifferent` `getHtml` `getModified` `getSettings` `isExisting` `save` `set` `setDefault`
 
@@ -278,7 +266,7 @@ Layout file for showing system settings:
 
 ### Yellow language
 
-The class `YellowLanguage` gives access to [language settings](how-to-change-the-system#language-settings). The following methods are available:
+The class `YellowLanguage` gives access to language settings. The following methods are available:
 
 `getDateFormatted` `getDateRelative` `getDateStandard` `getModified` `getSettings` `getText` `getTextHtml` `isExisting` `isText` `setDefaults` `setText`
 
@@ -299,7 +287,7 @@ Return language setting
 Return language setting, HTML encoded
 
 `language->getDateStandard($text, $language = ""): string`  
-Return text as [language specific date](how-to-change-the-system#language-settings), convert to one of the standard formats
+Return text as language specific date, convert to one of the standard formats
 
 `language->getDateRelative($timestamp, $format, $daysLimit, $language = ""): string`  
 Return Unix time as [date](https://www.php.net/manual/en/function.date.php), relative to today
@@ -340,7 +328,7 @@ Layout file for showing language settings:
 
 ### Yellow user
 
-The class `YellowUser` gives access to [user settings](how-to-change-the-system#user-settings). The following methods are available:
+The class `YellowUser` gives access to user settings. The following methods are available:
 
 `getModified` `getSettings` `getUser` `getUserHtml` `isExisting` `isUser` `remove` `save` `setUser`
 
@@ -652,7 +640,7 @@ Layout file for showing directory:
 
 ### Yellow page
 
-The class `YellowPage` gives access to a page and its [page settings](how-to-change-the-system#page-settings). The following methods are available:
+The class `YellowPage` gives access to a page and its page settings. The following methods are available:
 
 `error` `get` `getChildren` `getChildrenRecursive` `getContentHtml` `getContentRaw` `getDate` `getDateFormatted` `getDateFormattedHtml` `getDateHtml` `getDateRelative` `getDateRelativeHtml` `getExtraHtml` `getHeader` `getHomeLocation` `getHtml` `getLastModified` `getLocation` `getModified` `getPage` `getPages` `getParent` `getParentTop` `getRequest` `getRequestHtml` `getSiblings` `getStatusCode` `getUrl` `isActive` `isAvailable` `isCacheable` `isError` `isExisting` `isHeader` `isPage` `isRequest` `isVisible` `set` `status`
 
@@ -670,16 +658,16 @@ Return page setting
 Return page setting, HTML encoded  
 
 `page->getDate($key, $format = ""): string`  
-Return page setting as [language specific date](how-to-change-the-system#language-settings)  
+Return page setting as language specific date  
 
 `page->getDateHtml($key, $format = ""): string`  
-Return page setting as [language specific date](how-to-change-the-system#language-settings), HTML encoded  
+Return page setting as language specific date, HTML encoded  
 
 `page->getDateRelative($key, $format = "", $daysLimit = 30): string`  
-Return page setting as [language specific date](how-to-change-the-system#language-settings), relative to today
+Return page setting as language specific date, relative to today
 
 `page->getDateRelativeHtml($key, $format = "", $daysLimit = 30): string`  
-Return page setting as [language specific date](how-to-change-the-system#language-settings), relative to today, HTML encoded
+Return page setting as language specific date, relative to today, HTML encoded
 
 `page->getDateFormatted($key, $format): string`  
 Return page setting as [date](https://www.php.net/manual/en/function.date.php)  
@@ -1350,6 +1338,6 @@ YellowSystem::load Language:en
 
 Use `echo "Debug output<br />\n";` or a [similar PHP function](https://www.php.net/manual/en/function.var-dump.php). This way you can show variables on screen. We all do it from time to time. It's super quick and a decent tool for every day work, because you can format the debug output and make it human friendly. When you are working on a new algorithm or with a lot of input data, this allows you to quickly spot anomalies.
 
-Use `$this->yellow->toolbox->log("debug", "Debug output");`. You can write the debug output to the [log file](#log-file). Sometimes this is the better option, because the debug output can interfere with the normal output of the software. When you're working close to protocol level, for example in the middle of generating HTTP response headers, then it's better to keep the debug output separate.
+Use `$this->yellow->toolbox->log("debug", "Debug output");`. You can write the debug output to the log file. Sometimes this is the better option, because the debug output can interfere with the normal output of the software. When you're working close to protocol level, for example in the middle of generating HTTP response headers, then it's better to keep the debug output separate.
 
 Use a debugger. You are probably used to work with a debugger if you are coming from a programming language like C and C++. You can set break points in your code, the software stops when it reaches a break point and shows the current variables. You can step trough you code, line by line and see what happens. It's super comfortable, once you have a debugger set up.
