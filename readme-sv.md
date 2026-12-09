@@ -52,7 +52,7 @@ Version: 1.0.5
 Description: English language.
 Developer: Anna Svensson
 Contributor: Mark Seuffert
-Tag: language
+Tag: example, language
 DownloadUrl: https://github.com/annaesvensson/yellow-english/archive/refs/heads/main.zip
 DocumentationUrl: https://github.com/annaesvensson/yellow-english
 Published: 2026-10-16 21:42:46
@@ -74,7 +74,7 @@ DownloadUrl: https://github.com/annaesvensson/yellow-stockholm/archive/refs/head
 DocumentationUrl: https://github.com/annaesvensson/yellow-stockholm
 DocumentationLanguage: en, de, sv
 Published: 2026-09-27 01:13:39
-Status: maintained
+Status: experimental
 system/workers/stockholm.php: stockholm.php, create, update
 system/themes/stockholm.css: stockholm.css, create, update, careful
 system/themes/stockholm.png: stockholm.png, create
