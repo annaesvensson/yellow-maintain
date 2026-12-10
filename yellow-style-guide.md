@@ -64,14 +64,14 @@ You should use the following guidelines for your own documentation:
 You should use the following terms when writing about Yellow:
 
 * An `extension` gives you additional features, languages and themes - not "plugin".
-* The `language settings` are stored in a configuration file - not "text strings".
+* The `language settings` can be configured in an INI file - not "text strings".
 * A `layout` is a HTML file, it can render a complete or a partial page - not "template".
 * A `navigation` is automatically generated from content folders - not "menu bar".
 * The `page settings` can be configured at the top of each page - not "front matter".
 * A `shortcut` is a way to extend Markdown with additional features - not "shortcode".
 * A `static generator` makes the entire website in advance, instead of waiting for a request. 
 * The `system settings` contain the settings of the website and of all installed extensions.
-* A `theme` is a CSS file, it may come with additional images, fonts, JavaScript and so on.
+* A `theme` is a CSS file, it may come with additional images, fonts, assets and so on.
 * A `web editor` allows you to edit a website in a `web browser` - not "admin panel".
 * A `web server` is a computer software/hardware required to run a website.
 * `Yellow` is the product name of this software, sometimes called Yellow CMS.
