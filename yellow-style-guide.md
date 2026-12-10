@@ -33,7 +33,6 @@ You should use the following guidelines for your own code:
 You should use the following guidelines for your own documentation:
 
 * Use Markdown for text formatting, use spaces instead of tabs.
-* Use appropriate titles, e.g. `How to make a small website`, `Ten principles for good design`.
 * Extension documentation have titles with extension name and version number, e.g.  `Core 1.0.1`.
 * Extension documentation arrange headings in the following order, all are optional:  
   `How to...`  
