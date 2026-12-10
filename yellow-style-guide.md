@@ -18,7 +18,7 @@ You should use the following guidelines for your own code:
   e.g. `if ($name=="example" && ($type=="block" || $type=="inline"))`.
 * One space plus trailing slash is used for HTML void elements and SVG self-closing elements,  
   e.g.  `<br />`, `<hr />`, `<link rel="stylesheet" href="/assets/fika.css" />`
-* Surround strings in double quotes instead of single quotes,
+* Surround strings in double quotes instead of single quotes,  
   e.g. `$text = "Hello World"`, `$this->yellow->toolbox->log("info", "Coffee is good for you")`.
 * Start each source code file with a link to a website where the licence can be found,  
   e.g. `// Example extension, https://git-hosting-platform/annaesvensson/yellow-example`.
@@ -34,7 +34,7 @@ You should use the following guidelines for your own code:
 You should use the following guidelines for your own documentation:
 
 * Use Markdown for text formatting, use spaces instead of tabs.
-* Extension documentation have titles with extension name and version number, 
+* Extension documentation have titles with extension name and version number,  
   e.g. `Core 1.0.1`, `Edit 1.0.2`, `Fika 1.0.3`.
 * Extension documentation arrange headings in the following order, all are optional:  
   `How to...`  
