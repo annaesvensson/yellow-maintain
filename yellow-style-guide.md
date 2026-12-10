@@ -3,7 +3,6 @@
 You should use the following guidelines for your own code:
 
 * Use consistent indentation with 4 spaces, no tabs.
-* Use double quotes for strings, not single quotes, e.g. `"Coffee is good for you"`.
 * Extension names are one word, singular, e.g. `Core`, `Edit`, `Fika`.
 * Version numbers start with the product release, e.g. `1.0.1`, `1.0.2`, `1.0.3`.
 * Class names use PascalCase, e.g. `YellowCore`, `YellowEdit`, `YellowFika`.
@@ -23,6 +22,7 @@ You should use the following guidelines for your own code:
   e.g. `// Example extension, https://git-hosting-platform/annaesvensson/yellow-example`.
 * Use a single-line comment to describe classes, methods and properties,  
   e.g. `// Handle initialisation`.
+* Use double quotes for strings, not single quotes, e.g. `"Coffee is good for you"`.
 * Invest time in maintainability and refactoring, neglected design is expensive design.
 * Use the same styles and patterns throughout your own code, if unsure be consistent.
 * Keep methods relatively small, sweet and focused on one thing, if unsure do less.
@@ -74,4 +74,3 @@ You should use the following terms when writing about Yellow:
 * A `web editor` allows you to edit a website in a `web browser` - not "admin panel".
 * A `web server` is a computer software/hardware required to run a website.
 * `Yellow` is the product name of this software, sometimes called Yellow CMS.
-
