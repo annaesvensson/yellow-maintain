@@ -1328,8 +1328,8 @@ Very detailed information with the setting `CoreDebugMode: 3`:
 
 ```
 YellowSystem::load file:system/extensions/yellow-system.ini
-YellowSystem::load Sitename: Yellow
-YellowSystem::load Author:Datenstrom
+YellowSystem::load Sitename:Yellow
+YellowSystem::load Author:Webmaster
 YellowSystem::load Email:webmaster@example.com
 YellowSystem::load From:noreply@example.com
 YellowSystem::load Language:en
