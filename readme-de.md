@@ -1,4 +1,4 @@
-# Maintain 1.0.5
+# Maintain 1.0.6
 
 Erweiterungen erstellen und pflegen. Erweiterung für Yellow. Entwickelt von Anna Svensson.
 

@@ -2,7 +2,7 @@
 // Maintain extension, https://github.com/annaesvensson/yellow-maintain
 
 class YellowMaintain {
-    const VERSION = "1.0.5";
+    const VERSION = "1.0.6";
     public $yellow;                 // access to API
     public $extensions;             // number of total extensions
     public $experimental;           // number of experimental extensions
@@ -120,7 +120,7 @@ class YellowMaintain {
         } elseif (is_file("$path/yellow.php")) {
             $statusCode = max($statusCode, $this->updateStandardSettings($path, $pathBase));
             $statusCode = max($statusCode, $this->updateStandardFiles($path, $pathBase));
-            $statusCode = max($statusCode, $this->updateStandardTranslations($path, $pathBase));
+            $statusCode = max($statusCode, $this->updateStandardLanguages($path, $pathBase));
             $statusCode = max($statusCode, $this->updateStandardDocumentation($path));
             if ($analyse && !$all) $this->extensions += $this->getStandardExtensionsCount($path);
             if ($statusCode==200 && $analyse && $all) $this->analyseExtensionSettings($path);
@@ -353,16 +353,16 @@ class YellowMaintain {
         return $statusCode;
     }
     
-    // Update standard installation, make sure translations are up-to-date
-    public function updateStandardTranslations($path, $pathBase) {
+    // Update standard installation, make sure languages are up-to-date
+    public function updateStandardLanguages($path, $pathBase) {
         $statusCode = 200;
-        if (is_dir($pathBase."yellow-language/")) {
-            list($dummy, $versionNew) = $this->getExtensionInformationFromCode($pathBase."yellow-language/");
+        if (is_dir($pathBase."yellow-english/")) {
+            list($dummy, $versionNew) = $this->getExtensionInformationFromCode($pathBase."yellow-english/");
             $fileNameMaintained = $path.$this->yellow->system->get("coreExtensionDirectory").
                 $this->yellow->system->get("updateMaintainedFile");
             $fileDataExtensions = $this->yellow->toolbox->readFile($fileNameMaintained);
             $settingsExtensions = $this->yellow->toolbox->getTextSettings($fileDataExtensions, "extension");
-            $fileNameEnglish = $pathBase."yellow-language/translations/english/english.php";
+            $fileNameEnglish = $pathBase."yellow-english/english.php";
             $fileDataEnglish = $this->yellow->toolbox->readFile($fileNameEnglish);
             $settingsEnglish = $this->getLanguageDefaultSettings($fileDataEnglish);
             foreach ($settingsExtensions as $key=>$value) {
@@ -381,9 +381,10 @@ class YellowMaintain {
                 return strnatcmp($sortKeys[$a], $sortKeys[$b]);
             };
             $settingsEnglish->uksort($callback);
-            $path = $pathBase."yellow-language/translations/";
-            foreach ($this->yellow->toolbox->getDirectoryEntries($path, "/.*/", true, true, false) as $entry) {
-                $fileName = $path.$entry."/$entry.php";
+            foreach ($this->yellow->toolbox->getDirectoryEntries($pathBase, "/.*/", true, true, false) as $entry) {
+                list($extension, $dummy, $dummy, $dummy, $tag) = $this->getExtensionInformationFromSettings($pathBase.$entry."/");
+                if (!preg_match("/language/i", $tag)) continue;
+                $fileName = $pathBase.$entry."/$extension.php";
                 $fileData = $this->yellow->toolbox->readFile($fileName);
                 $settings = $this->getLanguageDefaultSettings($fileData);
                 $settingsNew = new YellowArray();
@@ -400,7 +401,7 @@ class YellowMaintain {
                     echo "ERROR maintaining files: Can't write file '$fileName'!\n";
                 }
                 if ($this->yellow->system->get("coreDebugMode")>=2) {
-                    echo "YellowMaintain::updateStandardTranslations file:$fileName<br />\n";
+                    echo "YellowMaintain::updateStandardLanguages file:$fileName<br />\n";
                 }
             }
         }

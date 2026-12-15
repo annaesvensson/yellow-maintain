@@ -1,4 +1,4 @@
-# Maintain 1.0.5
+# Maintain 1.0.6
 
 Göra och underhålla tillägg. Tilllägg för Yellow. Utvecklad av Anna Svensson.
 
