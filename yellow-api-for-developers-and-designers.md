@@ -83,6 +83,10 @@ The following objects are available:
 `$this->yellow->toolbox` = [access to toolbox with helper methods](#yellow-toolbox)  
 `$this->yellow->page` = [access to current page](#yellow-page)  
 
+The following class is available:
+
+`YellowPageCollection` = [collection of multiple pages](#yellow-page-collection)  
+
 ### Yellow
 
 The class `Yellow` gives access to the API. The following methods are available:
@@ -781,7 +785,7 @@ Layout file for showing page content:
 
 ### Yellow page collection
 
-The class `YellowPageCollection` gives access to multiple pages. The following methods are available:
+The class `YellowPageCollection` handles a collection of multiple pages. The following methods are available:
 
 `append` `diff` `filter` `getFilter` `getModified` `getPageNext` `getPagePrevious` `getPaginationCount` `getPaginationLocation` `getPaginationNext` `getPaginationNumber` `getPaginationPrevious` `group` `intersect` `isEmpty` `isPagination` `limit` `match` `merge` `paginate` `prepend` `remove` `reverse` `shuffle` `similar` `sort`
 
@@ -958,7 +962,7 @@ var_dump(is_array_empty(array("entry")));    // bool(false)
 
 ## Events
 
-A website consists of the core and other extensions. At the beginning, all extensions are loaded and informed via `onLoad()`. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
+A website consists of the core and other extensions. At the beginning all extensions are loaded and get access to the API. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
 
 ``` box-drawing {aria-hidden=true}
   Request from web browser or command line                   Information is updated
@@ -987,11 +991,11 @@ A website consists of the core and other extensions. At the beginning, all exten
 
 The following types of events are available:
 
-`Yellow core events` = [notify when a state has changed](#yellow-core-events)  
-`Yellow parse events` = [notify when a page is generated](#yellow-parse-events)  
-`Yellow edit events` = [notify when a file is edited](#yellow-edit-events)  
-`Yellow command events` = [notify when a command is executed](#yellow-command-events)  
-`Yellow update events` = [notify when information is updated](#yellow-update-events)  
+Yellow core events = [notify when a state has changed](#yellow-core-events)  
+Yellow parse events = [notify when a page is generated](#yellow-parse-events)  
+Yellow edit events = [notify when a file is edited](#yellow-edit-events)  
+Yellow command events = [notify when a command is executed](#yellow-command-events)  
+Yellow update events = [notify when information is updated](#yellow-update-events)  
 
 ### Yellow core events
 
