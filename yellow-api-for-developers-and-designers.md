@@ -958,7 +958,7 @@ var_dump(is_array_empty(array("entry")));    // bool(false)
 
 ## Events
 
-A website consists of the core and other extensions. At the beginning, all extensions are loaded and informed via `onLoad()`. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. This allows you to customise nearly every aspect of the website. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
+A website consists of the core and other extensions. At the beginning, all extensions are loaded and informed via `onLoad()`. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
 
 ``` box-drawing {aria-hidden=true}
   Request from web browser or command line                   Information is updated
