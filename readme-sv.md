@@ -48,14 +48,14 @@ Tilläggsinställningar för en funktion med flera filer:
 # Yellow extension settings
 
 Extension: English
-Version: 1.0.5
+Version: 1.0.6
 Description: English language.
 Developer: Anna Svensson
 Contributor: Mark Seuffert
 Tag: example, language
 DownloadUrl: https://github.com/annaesvensson/yellow-english/archive/refs/heads/main.zip
 DocumentationUrl: https://github.com/annaesvensson/yellow-english
-Published: 2026-10-16 21:42:46
+Published: 2026-12-15 22:35:33
 Status: experimental
 system/workers/english.php: english.php, create, update
 ~~~
