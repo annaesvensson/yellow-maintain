@@ -1,6 +1,6 @@
 # Maintain 1.0.6
 
-Erweiterungen erstellen und pflegen. Erweiterung für Yellow. Entwickelt von Anna Svensson.
+Erweiterungen erstellen, verbessern und pflegen. Erweiterung für Yellow. Entwickelt von Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Bildschirmfoto" /></p>
 

@@ -1,6 +1,6 @@
 # Maintain 1.0.6
 
-Make and maintain extensions. Extension for Yellow. Developed by Anna Svensson.
+Make, improve and maintain extensions. Extension for Yellow. Developed by Anna Svensson.
 
 <p align="center"><img src="screenshot.png" alt="Screenshot" /></p>
 
