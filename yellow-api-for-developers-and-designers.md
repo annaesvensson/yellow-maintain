@@ -83,8 +83,9 @@ The following objects are available:
 `$this->yellow->toolbox` = [access to toolbox with helper methods](#yellow-toolbox)  
 `$this->yellow->page` = [access to current page](#yellow-page)  
 
-The following class is available:
+The following classes are available:
 
+`YellowPage` = [access to a page and its page settings](#yellow-page)  
 `YellowPageCollection` = [collection of multiple pages](#yellow-page-collection)  
 
 ### Yellow
@@ -962,7 +963,7 @@ var_dump(is_array_empty(array("entry")));    // bool(false)
 
 ## Events
 
-A website consists of the core and other extensions. At the beginning all extensions are loaded and get access to the API. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
+A website consists of the core and other extensions. There are various events that inform extensions when a request from the web browser is received, a command is executed or information is updated. You only need to handle the events you are interested in. If you would like to know how events work in detail, you can find the code of the API in file `system/workers/core.php`.
 
 ``` box-drawing {aria-hidden=true}
   Request from web browser or command line                   Information is updated
@@ -1304,7 +1305,7 @@ You can generate a static website at the command line. The static generator make
 
 ## Debugging
 
-You can use the debug mode to investigate the cause of a problem or if you are curious about how Yellow works. To activate the debug mode on your website open file `system/extensions/yellow-system.ini` and change `CoreDebugMode: 1`. Additional information will be displayed on the screen and in the browser console. Depending on the debug mode, more or less information are shown.
+You can use the debug mode to investigate the cause of a problem. To activate the debug mode on your website open file `system/extensions/yellow-system.ini` and change `CoreDebugMode: 1`. Additional information will be displayed on the screen and in the browser console. Depending on the debug mode, more or less information are shown.
 
 Basic information with the setting `CoreDebugMode: 1`:
 
@@ -1344,3 +1345,5 @@ Use `echo "Debug output<br />\n";` or a [similar PHP function](https://www.php.n
 Use `$this->yellow->toolbox->log("debug", "Debug output");`. You can write the debug output to the log file. Sometimes this is the better option, because the debug output can interfere with the normal output of the software. When you're working close to protocol level, for example in the middle of generating HTTP response headers, then it's better to keep the debug output separate.
 
 Use a debugger. You are probably used to work with a debugger if you are coming from a programming language like C and C++. You can set break points in your code, the software stops when it reaches a break point and shows the current variables. You can step trough you code, line by line and see what happens. It's super comfortable, once you have a debugger set up.
+
+Did you fix a problem? Fork the relevant repository and send a pull request to the developer.
