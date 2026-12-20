@@ -32,6 +32,7 @@ You can help us with open tasks:
 - [ ] Updated image extension, different media files for light and dark mode. Give users more control.
 - [ ] Updated search extension, added static website handlers. For a world full of bots/crawlers/scrapers.
 - [x] Updated sitemap extension, short URL for machine readable XML format. Some bloggers find long URL ugly.
+- [x] Updated system layouts, renamed footer to page-footer. Better naming for shared content pages.
 - [x] Updated system settings, renamed ContactEmailRestriction to ContactFormRestriction. Better naming.
 - [x] Updated system settings, renamed ContactLinkRestriction to ContactLinkProtection. Much better naming.
 - [ ] Updated traffic extension, added bot traffic analytics. For a world full of bots/crawlers/scrapers.
