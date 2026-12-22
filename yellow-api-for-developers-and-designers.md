@@ -44,11 +44,11 @@ The following files are important for the functionality of the website:
 
 ### Content
 
-You can store content files in the `content` folder. Every folder has a file called `page.md`. Files and folders may have a numerical prefix for sorting, e.g. `2020-04-07-blog-example.md`. Prefix and suffix are removed from the URL, so that it looks better. While most folders are available on your website, there are two exceptions. The `content/1-home` folder is solely responsible for the home page, so it must not contain any subfolders. The 'content/shared' folder contains special pages that can be included in other pages, for example a page footer.
+You can store content files in the `content` folder. Every folder has a file called `page.md`. Files and folders may have a numerical prefix for sorting, for example `2020-04-07-blog-example.md`. Prefix and suffix are removed from the URL, so that it looks better. While most folders are available on your website, there are two exceptions. The `content/1-home` folder is solely responsible for the home page, so it must not contain any subfolders. The `content/shared` folder contains special pages that can be included in other pages, for example a page footer.
 
 ### Media
 
-You can store media files in the `media` folder. The `media/downloads` folder contains files for download. The `media/images` contains images. The `media/thumbnails` folder contains image thumbnails. You can also create additional folders and organise media files as you like. The image formats GIF, JPEG, PNG and SVG are supported. Although this is only a limitation of the current image detection code, which detects the width and height of well-known image formats, not of the file system. Essentially, any media file can be downloaded from the website.
+You can store media files in the `media` folder. The `media/downloads` folder contains files for download. The `media/images` folder contains images. The `media/thumbnails` folder contains image thumbnails. You can also create additional folders and organise media files as you like. The image formats GIF, JPEG, PNG and SVG are supported. Although this is only a limitation of the current image detection code, which detects the width and height of well-known image formats, not of the file system. Essentially, any media file can be downloaded from the website.
 
 ### System
 
