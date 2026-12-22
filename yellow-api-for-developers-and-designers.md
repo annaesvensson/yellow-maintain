@@ -10,7 +10,7 @@ We <3 people who code.
 
 ## Folders
 
-You can edit your website in a text editor. The `content` folder contains the content files of the website. You can edit your website here. The `media` folder contains the media files of the website. You can store your images and files here. The `system` folder contains the system files of the website. You can configure the system settings here. 
+You can edit your website in a text editor. The `content` folder contains the content files of the website. You can edit your website here. The `media` folder contains the media files of the website. You can store your images here. The `system` folder contains the system files of the website. You can configure the system settings here. 
 
 ``` box-drawing {aria-hidden=true}
 ├── content               = content files
