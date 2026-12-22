@@ -4,10 +4,11 @@ You can help us with open tasks:
 
 - [ ] Added support for installing extensions in web browser. Users want to install extensions in browser.
 - [ ] Added support for editing navigation in web browser. Users want to change navigation in browser.
-- [ ] Added support for light and dark mode to all themes. Light and dark mode is expected on mobile devices.
+- [ ] Added support for light and dark mode to themes. Light and dark mode is expected on mobile devices.
 - [ ] Added support for web forms in Markdown. Users can create different contact/feedback/survey forms.
 - [ ] Added support for page history in wiki extension. Users want to see/compare what has changed.
 - [ ] Added support for search in static website. Give users similar features in dynamic/static website.
+- [ ] Added support for JXL image format. Browser support is improving, although libgd lags behind.
 - [ ] Added support for configurable icon packer/stacker. Better page loading time.
 - [ ] Added support for dynamic loading of JS/CSS files in bundler. Better page loading time.
 - [ ] Added support for Wysiwyg editor for Markdown. Users can edit websites without much knowledge.
