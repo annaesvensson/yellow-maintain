@@ -29,9 +29,9 @@ You can edit your website in a text editor. The `content` folder contains the co
 
 The following folders are available:
 
-`content` = content files of the website  
-`media` = media files of the website  
-`system` = system files of the website  
+`content` = [content files of the website](#content)  
+`media` = [media files of the website](#media)  
+`system` = [system files of the website](#system)  
 
 The following files are important for the functionality of the website:
 
@@ -41,6 +41,18 @@ The following files are important for the functionality of the website:
 `system/extensions/yellow-update-installed.ini` = file with update settings for installed extensions  
 `system/extensions/yellow-update-maintained.ini` = file with update settings for maintained extensions  
 `system/extensions/yellow-website.log` = log file of the website  
+
+### Content
+
+You can store content files in the `content` folder. Every folder has a file called `page.md`. Files and folders may have a numerical prefix for sorting, e.g. `2020-04-07-blog-example.md`. Prefix and suffix are removed from the URL, so that it looks better. While most folders are available on your website, there are two exceptions. The `content/1-home` folder is solely responsible for the home page, so it must not contain any subfolders. The 'content/shared' folder contains special pages that can be included in other pages, for example a page footer.
+
+### Media
+
+You can store media files in the `media` folder. The `media/downloads` folder contains files for download. The `media/images` contains images. The `media/thumbnails` folder contains image thumbnails. You can also create additional folders and organise media files as you like. The image formats GIF, JPEG, PNG and SVG are supported. Although this is only a limitation of the current image detection code, which detects the width and height of well-known image formats, not of the file system. Essentially, any media file can be downloaded from the website.
+
+### System
+
+You can customise system files in the `system` folder. The `system/extensions` folder contains configuration files and the log file of the website. You can change the appearance of your website in the `system/layouts` folder and `system/themes` folder. A website may have HTML, CSS, JavaScript and other files, which are commonly referred to as assets. You can change these files as you like or delete them if you don't need them. Direct access to the `system` folder is not allowed. That's why assets are available via the virtual location `/assets/`.
 
 ## Objects
 
@@ -1343,4 +1355,4 @@ Use `$this->yellow->toolbox->log("debug", "Debug output");`. You can write the d
 
 Use a debugger. You are probably used to work with a debugger if you are coming from a programming language like C and C++. You can set break points in your code, the software stops when it reaches a break point and shows the current variables. You can step trough you code, line by line and see what happens. It's super comfortable, once you have a debugger set up.
 
-Did you fix a problem? Fork the relevant repository and send a pull request to the developer.
+Did you fix a problem? Fork the relevant repository and send a pull request to the developer. [Help with open tasks](https://github.com/annaesvensson/yellow-maintain/blob/main/yellow-task-list.md).
