@@ -71,7 +71,7 @@ You should use the following terms when writing about Yellow:
 * The `page settings` can be configured at the top of each page - not "front matter".
 * A `shortcut` is a way to extend Markdown with additional features - not "shortcode".
 * A `static generator` makes the entire website in advance, instead of waiting for a request. 
-* The `system settings` contain the settings of the website and of all installed extensions.
+* The `system settings` contain the settings of your website and installed extensions.
 * A `theme` is a CSS file, it may come with additional images, fonts, assets and so on.
 * A `web editor` allows you to edit a website in a `web browser` - not "admin panel".
 * A `web server` is a computer software/hardware required to run a website.
